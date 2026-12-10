@@ -4,17 +4,21 @@ import java.util.Random;
 
 public class GrandMere extends Humain {
 
-	private static final int TAILLE_MEMOIRE_GRAND_MERE = 5;
 	private Random random = new Random();
 
 	private enum TypeHumain {
-		COMMERCANT("un commerçant"), YAKUZA("un yakuza"), RONIN("un ronin"),
-		SAMOURAI("un samouraï"), TRAITRE("un traître"),
-		GRAND_MERE("une grand-mère"), HABITANT("un habitant");
+		COMMERCANT("un commerçant"), YAKUZA("un yakuza"), RONIN("un ronin"), SAMOURAI("un samouraï"),
+		TRAITRE("un traître"), GRAND_MERE("une grand-mère"), HABITANT("un habitant");
 
 		private final String libelle;
-		TypeHumain(String libelle) { this.libelle = libelle; }
-		public String getLibelle() { return libelle; }
+
+		private TypeHumain(String libelle) {
+			this.libelle = libelle;
+		}
+
+		public String getLibelle() {
+			return libelle;
+		}
 	}
 
 	public GrandMere(String nom, int argent) {
@@ -23,9 +27,8 @@ public class GrandMere extends Humain {
 
 	@Override
 	protected void memoriser(Humain humain) {
-		if (nbConnaissance < TAILLE_MEMOIRE_GRAND_MERE) {
-			memoire[nbConnaissance] = humain;
-			nbConnaissance++;
+		if (nbConnaissance < TAILLE_MEMOIRE) {
+			super.memoriser(humain);
 		} else {
 			parler("Oh ma tête ! Je ne peux plus retenir le nom d'une personne supplémentaire !");
 		}

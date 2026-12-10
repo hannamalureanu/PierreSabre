@@ -8,7 +8,7 @@ public class Humain {
 	protected int nbConnaissance;
 	protected Humain[] memoire;
 
-	protected int tailleMemoire = 30;
+	protected static final int TAILLE_MEMOIRE = 30;
 
 	public Humain(String nom, String boisson, int argent) {
 		this.nom = nom;
@@ -16,7 +16,7 @@ public class Humain {
 		this.argent = argent;
 
 		this.nbConnaissance = 0;
-		this.memoire = new Humain[tailleMemoire];
+		this.memoire = new Humain[TAILLE_MEMOIRE];
 	}
 
 	public String getNom() {
@@ -58,14 +58,14 @@ public class Humain {
 	}
 
 	protected void memoriser(Humain humain) {
-		if (nbConnaissance < tailleMemoire) {
+		if (nbConnaissance < TAILLE_MEMOIRE) {
 			memoire[nbConnaissance] = humain;
 			nbConnaissance++;
 		} else {
-			for (int i = 0; i < tailleMemoire - 1; i++) {
+			for (int i = 0; i < TAILLE_MEMOIRE - 1; i++) {
 				memoire[i] = memoire[i + 1];
 			}
-			memoire[tailleMemoire - 1] = humain;
+			memoire[TAILLE_MEMOIRE - 1] = humain;
 		}
 	}
 
